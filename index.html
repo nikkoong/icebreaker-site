@@ -3,2064 +3,661 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Icebreaker Energy | Ice Batteries For Commercial Cooling</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Icebreaker Energy | Ice batteries for commercial cooling</title>
+    <meta name="description" content="Icebreaker Energy installs ice batteries in commercial buildings. Make ice at night, melt it on hot afternoons, and cut the demand charges on your cooling bill.">
+    <meta name="theme-color" content="#0b0b0a">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #040507;
-            --panel: #0b0e13;
-            --panel-2: #11151d;
-            --panel-3: #151b24;
-            --line: rgba(255, 255, 255, 0.09);
-            --line-strong: rgba(255, 255, 255, 0.16);
-            --text: #f5f7fb;
-            --muted: #99a3b5;
-            --muted-2: #70798a;
-            --ice: #dff7ff;
-            --cyan: #67e8f9;
-            --cyan-strong: #22d3ee;
-            --blue: #60a5fa;
-            --orange: #fb923c;
-            --red: #f87171;
-            --radius: 28px;
+            --bg: #0b0b0a;
+            --ink: #efede6;
+            --mute: #9a9891;
+            --dim: #4b4a46;
+            --line: rgba(239, 237, 230, 0.55);
+            --hair: rgba(239, 237, 230, 0.18);
+            --blue: #3d3dff;
+            --gap: clamp(16px, 2vw, 28px);
+            --pad: clamp(16px, 2.4vw, 36px);
+            --display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+            --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+            --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; min-width: 0; }
+        html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
         body {
             margin: 0;
-            background:
-                radial-gradient(circle at top left, rgba(103, 232, 249, 0.08), transparent 32%),
-                radial-gradient(circle at 80% 10%, rgba(96, 165, 250, 0.08), transparent 28%),
-                var(--bg);
-            color: var(--text);
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 17px/1.5 var(--sans);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
         }
 
-        body::before {
+        /* Film grain over everything, like a printed photo */
+        body::after {
             content: "";
             position: fixed;
             inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 72px 72px;
-            opacity: 0.35;
             pointer-events: none;
-            mask-image: radial-gradient(circle at center, black 45%, transparent 90%);
+            z-index: 100;
+            opacity: 0.11;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
         }
 
-        a {
-            color: inherit;
-            text-decoration: none;
+        a { color: inherit; }
+        img { display: block; max-width: 100%; }
+        h1, h2, h3, p { margin: 0; }
+
+        .wrap { padding-inline: var(--pad); max-width: 1680px; margin-inline: auto; }
+        .split {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+            gap: var(--gap);
         }
 
-        button,
-        input {
-            font: inherit;
+        .display {
+            font-family: var(--display);
+            font-weight: 400;
+            text-transform: uppercase;
+            line-height: 0.9;
+            letter-spacing: -0.005em;
         }
 
-        .container {
-            width: min(1180px, calc(100% - 32px));
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .section {
-            padding: clamp(72px, 9vw, 124px) 0;
-            border-top: 1px solid var(--line);
-            position: relative;
-        }
-
-        .section-kicker {
+        /* Section label: small blue square with a dot, then monospace caps */
+        .label {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
-            color: var(--muted);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.18em;
+            gap: 12px;
+            font: 500 14px/1 var(--mono);
             text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--ink);
         }
-
-        .section-kicker::before {
+        .label::before {
             content: "";
-            width: 38px;
-            height: 1px;
-            background: var(--line-strong);
+            width: 14px;
+            height: 14px;
+            flex: none;
+            border: 1.5px solid var(--blue);
+            background: radial-gradient(circle, var(--blue) 0 2.4px, transparent 2.9px);
         }
 
-        h1,
-        h2,
-        h3,
-        h4 {
-            margin: 0;
-            font-family: 'Space Grotesk', sans-serif;
-            letter-spacing: -0.05em;
-            font-weight: 700;
-        }
+        .rules hr { border: 0; border-top: 1px solid var(--line); margin: 0; }
 
-        p {
-            margin: 0;
-        }
-
-        .muted {
-            color: var(--muted);
-        }
-
-        .topbar {
+        /* Header */
+        .top {
             position: sticky;
             top: 0;
             z-index: 50;
-            backdrop-filter: blur(18px);
-            background: rgba(4, 5, 7, 0.72);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: var(--bg);
         }
-
-        .topbar-inner {
-            min-height: 74px;
+        .top-inner {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
+            min-height: 84px;
+        }
+        .logo {
+            font: 400 clamp(30px, 3vw, 40px)/1 var(--display);
+            letter-spacing: 0.01em;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .menu-btn {
+            width: 52px;
+            height: 52px;
+            border: 0;
+            background: var(--ink);
+            display: grid;
+            place-content: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .menu-btn span { display: block; width: 28px; height: 1.5px; background: var(--bg); }
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 3px;
         }
 
-        .nav-shell {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-left: auto;
+        .menu {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: var(--bg);
+            display: none;
+            flex-direction: column;
+            padding: 0 var(--pad) var(--pad);
+            overflow-y: auto;
         }
+        .menu.is-open { display: flex; }
+        .menu-close span:first-child { transform: translateY(3.75px) rotate(45deg); }
+        .menu-close span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+        .menu nav { margin-top: auto; display: grid; border-top: 1px solid var(--line); }
+        .menu nav a {
+            font: 400 clamp(44px, 9vw, 120px)/1 var(--display);
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 10px 0 8px;
+            border-bottom: 1px solid var(--hair);
+        }
+        .menu nav a:hover { color: var(--mute); }
 
-        .brand {
+        /* Hero */
+        .hero { padding-top: clamp(28px, 4vw, 56px); }
+        .hero-copy {
             display: flex;
             flex-direction: column;
-            gap: 3px;
-            flex-shrink: 0;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            color: inherit;
-            text-align: left;
-            cursor: pointer;
+            justify-content: space-between;
+            gap: 48px;
         }
-
-        .brand:focus-visible {
-            outline: 2px solid rgba(103, 232, 249, 0.5);
-            outline-offset: 6px;
-        }
-
-        .brand-mark {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-        }
-
-        .brand-sub {
-            font-size: 10px;
-            color: var(--muted-2);
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-        }
-
-        .nav-toggle {
-            display: none;
-            width: 46px;
-            height: 46px;
-            border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.03);
-            color: var(--text);
-            border-radius: 14px;
-            cursor: pointer;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-        }
-
-        .nav-toggle-lines {
-            display: grid;
-            gap: 5px;
-        }
-
-        .nav-toggle-lines span {
-            display: block;
-            width: 18px;
-            height: 2px;
-            border-radius: 999px;
-            background: currentColor;
-        }
-
-        .nav-links button,
-        .button {
-            border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.03);
-            color: var(--text);
-            border-radius: 999px;
-            padding: 11px 16px;
-            cursor: pointer;
-        }
-
-        .nav-links button {
-            font-size: 12px;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            min-width: 160px;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .button.primary {
-            background: linear-gradient(135deg, rgba(103, 232, 249, 0.25), rgba(96, 165, 250, 0.14));
-            border-color: rgba(103, 232, 249, 0.4);
-        }
-
-        .hero {
-            min-height: calc(100svh - 74px);
-            display: flex;
-            align-items: center;
-            border-top: none;
-            padding-top: clamp(28px, 5vw, 58px);
-        }
-
-        .hero-grid,
-        .story-grid,
-        .economics-grid,
-        .network-grid,
-        .closing-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-            gap: clamp(24px, 4vw, 48px);
-            align-items: start;
-        }
-
-        .hero-title {
-            font-size: clamp(3rem, 8vw, 5rem);
-            line-height: 0.86;
-            text-transform: uppercase;
-            max-width: 8.2ch;
-        }
-
-        .hero-title span,
-        .accent {
-            color: var(--ice);
-        }
-
-        .hero-sub,
-        .section-copy,
-        .cta-copy {
-            color: var(--muted);
-            line-height: 1.6;
-        }
-
-        .hero-sub {
-            max-width: 570px;
-            margin-top: 24px;
-            font-size: clamp(1rem, 1.6vw, 1.2rem);
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 28px;
-        }
-
-        .metric-strip,
-        .fact-grid,
-        .result-grid,
-        .impact-grid,
-        .summary-list {
-            display: grid;
-            gap: 12px;
-        }
-
-        .metric-strip {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            margin-top: 32px;
-        }
-
-        .metric-card,
-        .panel,
-        .bill-card,
-        .result-card,
-        .impact-card,
-        .cta-panel,
-        .summary-card,
-        .diagram-panel,
-        .simple-card {
-            border: 1px solid var(--line);
-            border-radius: 24px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015));
-        }
-
-        .metric-card {
-            padding: 16px 18px;
-        }
-
-        .metric-card .label,
-        .eyebrow,
-        .panel-label,
-        .range-name,
-        .micro-note {
-            color: var(--muted-2);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-
-        .metric-card .value,
-        .summary-value,
-        .result-card strong,
-        .bill-big,
-        .impact-card strong,
-        .summary-card strong {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        .metric-card .value {
-            margin-top: 8px;
-            font-size: clamp(1.55rem, 3vw, 2.2rem);
-            line-height: 1;
-        }
-
-        .metric-card .meta {
-            margin-top: 6px;
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.45;
-        }
-
-        .hero-stage,
-        .diagram-panel,
-        .network-stage {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-stage {
-            padding: 28px;
-            border-radius: 32px;
-            border: 1px solid var(--line);
-            background:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012)),
-                var(--panel);
-        }
-
-        .hero-stage::before,
-        .network-stage::before {
-            content: "";
+        .intro { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.3; max-width: 30ch; }
+        .hero h1 { font-size: clamp(56px, 7.4vw, 136px); }
+        .hero figure { margin: 0; background: #151514; position: relative; aspect-ratio: 800 / 520; }
+        .hero svg { width: 100%; height: 100%; display: block; }
+        .hero figcaption {
             position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 54px 54px;
-            opacity: 0.28;
-            pointer-events: none;
+            left: 18px;
+            top: 16px;
+            font: 400 12px/1.3 var(--mono);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--mute);
         }
 
-        .stage-topline,
-        .panel-top,
-        .network-topline,
-        .footer-line {
+        /* Big paragraph with the label sitting in the left column */
+        .lede { position: relative; padding-block: clamp(56px, 7vw, 112px); }
+        .lede .label { position: absolute; top: calc(clamp(56px, 7vw, 112px) + 0.6em); left: var(--pad); }
+        .lede p {
+            font-size: clamp(26px, 3.3vw, 56px);
+            line-height: 1.1;
+            letter-spacing: -0.015em;
+            text-indent: calc((100% - var(--gap)) / 3 + var(--gap));
+        }
+
+        /* Example figures */
+        .figures { padding-bottom: clamp(56px, 7vw, 112px); }
+        .figures-head { margin-bottom: 20px; }
+        .fig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+        .fig { border-top: 1px solid var(--line); padding-top: 16px; }
+        .fig strong { display: block; font: 400 clamp(64px, 8.4vw, 150px)/0.9 var(--display); }
+        .fig span { display: block; margin-top: 14px; color: var(--mute); max-width: 30ch; }
+        .figures .note { margin-top: 28px; color: var(--mute); font-size: 15px; max-width: 70ch; }
+        .figures .note a { color: var(--ink); }
+
+        /* How it works */
+        .how { padding-bottom: clamp(56px, 7vw, 112px); }
+        .section-title { font-size: clamp(44px, 5.4vw, 96px); margin-top: 20px; }
+        .steps { border-top: 1px solid var(--line); }
+        .step {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+            gap: var(--gap);
+            padding: 22px 0 26px;
+            border-bottom: 1px solid var(--hair);
+            align-items: baseline;
+        }
+        .step h3 { font: 400 clamp(40px, 4.6vw, 80px)/0.9 var(--display); text-transform: uppercase; }
+        .step p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; }
+        .how .after { margin-top: 26px; color: var(--mute); font-size: clamp(18px, 1.5vw, 22px); }
+
+        /* Savings model */
+        .savings { padding-block: clamp(56px, 7vw, 112px); border-top: 1px solid var(--line); }
+        .controls { display: grid; gap: 30px; margin-top: 36px; }
+        .range-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+        .range-name { font: 500 13px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--mute); }
+        .range-value { font: 400 32px/1 var(--display); }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 44px;
+            margin: 6px 0 0;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: var(--line); }
+        input[type="range"]::-moz-range-track { height: 1px; background: var(--line); }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            margin-top: -11px;
+            background: var(--ink);
+            border: 0;
+        }
+        input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; background: var(--ink); border: 0; border-radius: 0; }
+        .range-ends { display: flex; justify-content: space-between; font: 400 12px/1 var(--mono); color: var(--mute); }
+
+        .results { display: grid; align-content: start; }
+        .big-result { border-top: 1px solid var(--line); padding-top: 16px; }
+        .big-result .range-name { display: block; }
+        .big-result strong { display: block; font: 400 clamp(84px, 12vw, 210px)/0.88 var(--display); margin-top: 14px; }
+        .result-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); margin-top: 28px; }
+        .result-line { border-top: 1px solid var(--hair); padding: 14px 0; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+        .result-line span { color: var(--mute); }
+        .result-line strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+
+        details { margin-top: 26px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+        summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 16px 0;
             display: flex;
             justify-content: space-between;
-            gap: 16px;
-            align-items: flex-start;
-            position: relative;
-            z-index: 1;
-        }
-
-        .panel-title,
-        .section-title,
-        .cta-title {
-            text-transform: uppercase;
-        }
-
-        .panel-title {
-            font-size: 0.92rem;
-            letter-spacing: 0.14em;
-        }
-
-        .hero-steps,
-        .vpp-flow,
-        .bill-compare {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            gap: 14px;
-            margin-top: 22px;
-        }
-
-        .hero-steps,
-        .vpp-flow {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        .hero-step,
-        .vpp-step,
-        .bill-stack {
-            padding: 18px;
-            border-radius: 22px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-        }
-
-        .hero-step small,
-        .vpp-step small,
-        .bill-line span {
-            display: block;
-            color: var(--muted);
-            font-size: 10px;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-        }
-
-        .hero-step strong,
-        .vpp-step strong,
-        .bill-line strong {
-            display: block;
-            margin-top: 8px;
-            font-size: 1rem;
+            font: 500 13px/1 var(--mono);
             text-transform: uppercase;
             letter-spacing: 0.04em;
         }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: "+"; font-size: 18px; line-height: 0.7; }
+        details[open] summary::after { content: "\2212"; }
+        details ul { margin: 0; padding: 0 0 18px 18px; color: var(--mute); display: grid; gap: 8px; font-size: 15px; }
 
-        .hero-step p,
-        .vpp-step p,
-        .impact-card p,
-        .summary-card p,
-        .bill-card p,
-        .simple-card p {
-            margin-top: 8px;
-            color: var(--muted);
-            line-height: 1.45;
-            font-size: 0.94rem;
-        }
+        /* Statement */
+        .statement { padding-block: clamp(48px, 6vw, 96px); border-top: 1px solid var(--line); }
+        .statement p { font-size: clamp(64px, 12.5vw, 240px); }
+        .statement .gray { color: var(--dim); }
 
-        .hero-step {
-            min-height: 220px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
+        /* VPP */
+        .vpp { padding-bottom: clamp(56px, 7vw, 112px); }
+        .vpp .body { display: grid; gap: 22px; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.35; }
 
-        .step-visual {
-            margin-top: 16px;
-            min-height: 92px;
-            border-radius: 18px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            background: linear-gradient(180deg, rgba(8, 12, 18, 0.9), rgba(12, 17, 25, 0.98));
-            position: relative;
-            overflow: hidden;
-        }
+        /* Founder */
+        .founder { padding-block: clamp(56px, 7vw, 112px); border-top: 1px solid var(--line); }
+        .founder img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.08) brightness(0.92); }
+        .founder .body { display: grid; gap: 20px; align-content: start; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.35; max-width: 46ch; }
+        .founder h2 { font-size: clamp(56px, 7vw, 128px); }
 
-        .step-visual::before,
-        .step-visual::after {
-            content: "";
-            position: absolute;
-            border-radius: 999px;
-        }
-
-        .step-night::before {
-            inset: 18px 18px auto 18px;
-            height: 14px;
-            background: linear-gradient(90deg, rgba(96, 165, 250, 0.2), rgba(96, 165, 250, 0.9));
-        }
-
-        .step-night::after {
-            right: 18px;
-            bottom: 18px;
-            width: 62px;
-            height: 62px;
-            background: radial-gradient(circle at 35% 35%, rgba(103, 232, 249, 0.95), rgba(34, 211, 238, 0.2));
-        }
-
-        .step-afternoon::before {
-            left: 18px;
-            top: 20px;
-            width: 84px;
-            height: 52px;
-            background: linear-gradient(180deg, rgba(103, 232, 249, 0.9), rgba(96, 165, 250, 0.38));
-        }
-
-        .step-afternoon::after {
-            right: 18px;
-            top: 28px;
-            width: 74px;
-            height: 12px;
-            background: linear-gradient(90deg, rgba(248, 113, 113, 0.8), rgba(248, 113, 113, 0.12));
-        }
-
-        .step-bill::before {
-            left: 18px;
-            bottom: 18px;
-            width: 58px;
-            height: 42px;
-            background: rgba(248, 113, 113, 0.45);
-        }
-
-        .step-bill::after {
-            left: 88px;
-            bottom: 18px;
-            width: 58px;
-            height: 26px;
-            background: rgba(103, 232, 249, 0.5);
-        }
-
-        .diagram-note {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
-            margin-top: 16px;
-        }
-
-        .simple-card {
-            padding: 14px 16px;
-        }
-
-        .simple-card strong {
-            display: block;
-            margin-top: 8px;
-            font-size: 1.12rem;
-        }
-
-        .section-title {
-            font-size: clamp(2.5rem, 6vw, 4.8rem);
-            line-height: 0.9;
-            max-width: 8.6ch;
-        }
-
-        .story-grid {
-            align-items: center;
-        }
-
-        .bill-explainer {
-            display: grid;
-            gap: 14px;
-            margin-top: 28px;
-        }
-
-        .bill-card {
-            padding: 18px 20px;
-        }
-
-        .bill-big {
-            margin-top: 10px;
-            font-size: 1.4rem;
-            line-height: 1;
-        }
-
-        .bullet-rail {
-            display: grid;
-            gap: 12px;
-            margin-top: 26px;
-        }
-
-        .rail-item {
-            display: grid;
-            grid-template-columns: 64px minmax(0, 1fr);
-            gap: 14px;
-            align-items: start;
-            padding-top: 14px;
-            border-top: 1px solid var(--line);
-        }
-
-        .rail-item:last-child {
-            padding-bottom: 14px;
+        /* Contact */
+        .contact { padding-block: clamp(56px, 7vw, 112px); border-top: 1px solid var(--line); }
+        .contact .pitch { display: grid; gap: 22px; align-content: start; }
+        .contact .pitch .section-title { margin-top: 0; }
+        .contact .pitch p { font-size: clamp(18px, 1.5vw, 22px); color: var(--mute); max-width: 36ch; }
+        form { display: grid; gap: 22px; }
+        .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px var(--gap); }
+        .field { display: grid; gap: 8px; }
+        .field label { font: 500 13px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--mute); }
+        .field input, .field textarea {
+            font: 400 18px/1.4 var(--sans);
+            color: var(--ink);
+            background: transparent;
+            border: 0;
             border-bottom: 1px solid var(--line);
+            padding: 10px 0;
+            border-radius: 0;
         }
-
-        .rail-tag {
-            color: var(--cyan);
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.4rem;
-            line-height: 1;
-        }
-
-        .rail-text strong {
-            display: block;
-            font-size: 0.98rem;
+        .field textarea { min-height: 110px; resize: vertical; }
+        .field input::placeholder, .field textarea::placeholder { color: var(--dim); }
+        .button {
+            justify-self: start;
+            font: 500 18px/1 var(--sans);
             text-transform: uppercase;
-            letter-spacing: 0.08em;
-        }
-
-        .rail-text span {
-            display: block;
-            margin-top: 6px;
-            color: var(--muted);
-            line-height: 1.55;
-        }
-
-        .diagram-panel {
-            padding: 24px;
-        }
-
-        .process-flow {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
-            margin-top: 22px;
-        }
-
-        .process-step {
-            position: relative;
-            padding: 18px;
-            border-radius: 22px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(255, 255, 255, 0.025);
-        }
-
-        .process-step::after {
-            content: "";
-            position: absolute;
-            top: 50%;
-            right: -14px;
-            width: 28px;
-            height: 2px;
-            background: rgba(255, 255, 255, 0.14);
-        }
-
-        .process-step:last-child::after {
-            display: none;
-        }
-
-        .process-step strong {
-            display: block;
-            margin-top: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .process-step p {
-            margin-top: 8px;
-            color: var(--muted);
-            line-height: 1.5;
-            font-size: 0.94rem;
-        }
-
-        .impact-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            margin-top: 16px;
-        }
-
-        .impact-card {
-            padding: 18px;
-        }
-
-        .contact-form-panel {
-            padding: 24px;
-        }
-
-        .contact-form {
-            display: grid;
-            gap: 14px;
-            margin-top: 18px;
-        }
-
-        .field-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        .form-field {
-            display: grid;
-            gap: 8px;
-        }
-
-        .form-field label,
-        .form-label {
-            color: var(--muted-2);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            padding: 14px 16px;
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.03);
-            color: var(--text);
-        }
-
-        .contact-form textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        .contact-form input::placeholder,
-        .contact-form textarea::placeholder {
-            color: var(--muted-2);
-        }
-
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            outline: 1px solid rgba(103, 232, 249, 0.45);
-            border-color: rgba(103, 232, 249, 0.4);
-        }
-
-        .form-actions {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .form-note,
-        .form-status {
-            color: var(--muted);
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        .form-status {
-            padding: 14px 16px;
-            border: 1px solid rgba(103, 232, 249, 0.2);
-            border-radius: 16px;
-            background: linear-gradient(180deg, rgba(103, 232, 249, 0.08), rgba(96, 165, 250, 0.02));
-            color: var(--ice);
-        }
-
-        .impact-card strong {
-            display: block;
-            margin-top: 10px;
-            font-size: 1.2rem;
-            line-height: 1.05;
-            text-transform: uppercase;
-        }
-
-        .panel,
-        .results-panel,
-        .network-stage,
-        .cta-panel {
-            padding: 24px;
-        }
-
-        .control-grid {
-            display: grid;
-            gap: 18px;
-            margin-top: 24px;
-        }
-
-        .range-block {
-            padding-top: 18px;
-            border-top: 1px solid var(--line);
-        }
-
-        .range-label-row {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: 10px;
-            align-items: end;
-            margin-bottom: 12px;
-        }
-
-        .range-value {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.15rem;
-        }
-
-        input[type="range"] {
-            width: 100%;
-            accent-color: var(--cyan-strong);
-            cursor: pointer;
-        }
-
-        .range-ends,
-        .assumption-list {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            color: var(--muted-2);
-            font-size: 12px;
-        }
-
-        .range-ends {
-            margin-top: 8px;
-        }
-
-        .control-summary {
-            display: grid;
-            gap: 10px;
-            margin-top: 22px;
-            padding: 18px 20px;
-            border-radius: 22px;
-            border: 1px solid rgba(103, 232, 249, 0.14);
-            background: linear-gradient(180deg, rgba(103, 232, 249, 0.08), rgba(96, 165, 250, 0.02));
-        }
-
-        .summary-value {
-            font-size: clamp(1.8rem, 4vw, 3.1rem);
-            line-height: 0.95;
-        }
-
-        .results-panel {
-            min-height: 100%;
-        }
-
-        .results-panel .panel-title {
-            font-size: 0.82rem;
-            letter-spacing: 0.12em;
-        }
-
-        .results-panel .eyebrow,
-        .results-panel .bill-line span,
-        .results-panel .bill-delta {
-            font-size: 10px;
-            letter-spacing: 0.1em;
-        }
-
-        .result-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            margin-top: 18px;
-        }
-
-        .result-card {
-            padding: 15px;
-        }
-
-        .result-card strong {
-            display: block;
-            margin-top: 6px;
-            font-size: 0.96rem;
-            line-height: 1.05;
-        }
-
-        .result-card.highlight {
-            border-color: rgba(103, 232, 249, 0.32);
-            background: linear-gradient(180deg, rgba(103, 232, 249, 0.08), rgba(96, 165, 250, 0.03));
-        }
-
-        .bill-compare {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            align-items: stretch;
-        }
-
-        .bill-stack {
-            min-height: 100%;
-        }
-
-        .bill-stack.highlight {
-            border-color: rgba(103, 232, 249, 0.28);
-            background: linear-gradient(180deg, rgba(103, 232, 249, 0.1), rgba(96, 165, 250, 0.03));
-        }
-
-        .bill-total {
-            margin-top: 16px;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(2rem, 4.7vw, 3.55rem);
-            line-height: 0.92;
-            letter-spacing: -0.05em;
-        }
-
-        .bill-detail-list {
-            display: grid;
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        .bill-line {
-            display: flex;
-            justify-content: space-between;
-            gap: 16px;
-            align-items: baseline;
-            padding-top: 14px;
-            border-top: 1px solid var(--line);
-        }
-
-        .bill-line strong {
-            margin-top: 6px;
-            font-size: 0.82rem;
-            line-height: 1.1;
-        }
-
-        .bill-delta {
-            margin-top: 18px;
-            padding-top: 18px;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-        }
-
-        .bill-delta strong {
-            display: block;
-            margin-top: 8px;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.12rem;
-            line-height: 1.05;
-            color: var(--ice);
-        }
-
-        .assumptions-panel {
-            margin-top: 16px;
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.02);
-            overflow: hidden;
-        }
-
-        .assumptions-panel summary {
-            list-style: none;
-            cursor: pointer;
-            padding: 16px 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .assumptions-panel summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .assumptions-copy {
-            color: var(--muted-2);
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-
-        .assumptions-icon {
-            color: var(--muted);
-            font-size: 0.88rem;
-            transition: transform 0.18s ease;
-        }
-
-        .assumptions-panel[open] .assumptions-icon {
-            transform: rotate(180deg);
-        }
-
-        .assumptions-body {
-            display: grid;
-            gap: 12px;
-            padding: 0 18px 18px;
-            border-top: 1px solid var(--line);
-        }
-
-        .assumptions-body p {
-            color: var(--muted);
-            line-height: 1.5;
-            font-size: 0.88rem;
-        }
-
-        .assumptions-math {
-            padding: 12px 14px;
-            border-radius: 16px;
-            border: 1px solid rgba(103, 232, 249, 0.14);
-            background: linear-gradient(180deg, rgba(103, 232, 249, 0.08), rgba(96, 165, 250, 0.02));
-        }
-
-        .assumptions-math strong {
-            display: block;
-            font-size: 0.78rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .assumptions-math span {
-            display: block;
-            margin-top: 8px;
-            color: var(--text);
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.95rem;
-            line-height: 1.45;
-        }
-
-        .assumption-grid {
-            display: grid;
-            gap: 10px;
-        }
-
-        .assumption-item {
-            padding: 12px 14px;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            background: rgba(255, 255, 255, 0.02);
-        }
-
-        .assumption-item strong {
-            display: block;
-            font-size: 0.78rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .assumption-item span {
-            display: block;
-            margin-top: 6px;
-            color: var(--muted);
-            font-size: 0.86rem;
-            line-height: 1.45;
-        }
-
-        .vpp-benefits {
-            display: grid;
-            gap: 12px;
-        }
-
-        .vpp-benefit {
-            padding: 18px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(255, 255, 255, 0.025);
-        }
-
-        .vpp-benefit strong {
-            display: block;
-            margin-top: 8px;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .vpp-benefit p {
-            margin-top: 8px;
-            color: var(--muted);
-            line-height: 1.5;
-            font-size: 0.92rem;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 280px minmax(0, 1fr);
-            gap: clamp(24px, 4vw, 42px);
-            align-items: start;
-        }
-
-        .about-panel {
-            padding: 24px;
-        }
-
-        .about-photo-wrap {
-            display: flex;
-            justify-content: center;
-        }
-
-        .about-photo {
-            width: min(220px, 100%);
-            aspect-ratio: 1;
+            background: var(--ink);
+            color: var(--bg);
+            border: 0;
             border-radius: 999px;
-            object-fit: cover;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
-        }
-
-        .about-copy {
-            display: grid;
-            gap: 16px;
-        }
-
-        .about-name {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(1.8rem, 3vw, 2.8rem);
-            line-height: 0.95;
-            text-transform: uppercase;
-        }
-
-        .about-role {
-            color: var(--ice);
-            font-size: 0.92rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-
-        .about-copy p {
-            color: var(--muted);
-            line-height: 1.65;
-            max-width: 68ch;
-        }
-
-        .blog-panel {
-            padding: 24px;
-        }
-
-        .blog-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-            margin-top: 24px;
-        }
-
-        .blog-card {
-            display: block;
-            padding: 20px;
-            border-radius: 22px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(255, 255, 255, 0.025);
-            color: inherit;
+            padding: 16px 26px;
+            min-height: 48px;
+            cursor: pointer;
             text-decoration: none;
         }
+        .button:hover { background: #fff; }
+        .form-status { color: var(--ink); font-size: 17px; }
 
-        .blog-card strong {
-            display: block;
-            margin-top: 10px;
-            font-size: 1.08rem;
-            text-transform: uppercase;
-        }
-
-        .blog-card p {
-            margin-top: 10px;
-            color: var(--muted);
-            line-height: 1.55;
-        }
-
-        .blog-meta {
-            color: var(--muted-2);
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-
-        .summary-list {
-            margin-top: 20px;
-        }
-
-        .summary-card {
-            padding: 18px;
-        }
-
-        .summary-card strong {
-            display: block;
-            margin-top: 8px;
-            font-size: 1.16rem;
-            text-transform: uppercase;
-        }
-
-        .cta-panel {
-            min-height: 300px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background:
-                radial-gradient(circle at top right, rgba(103, 232, 249, 0.16), transparent 30%),
-                linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
-        }
-
-        .section-shell {
-            display: block;
-        }
-
-        .cta-title {
-            font-size: clamp(2.4rem, 5vw, 4.2rem);
-            line-height: 0.92;
-            max-width: 10ch;
-        }
-
-        .cta-copy {
-            max-width: 560px;
-            margin-top: 18px;
-        }
-
-        .footer-line {
-            margin-top: 28px;
-            padding-top: 20px;
-            border-top: 1px solid var(--line);
-            color: var(--muted-2);
-            font-size: 12px;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        @media (max-width: 1080px) {
-            .hero-grid,
-            .story-grid,
-            .economics-grid,
-            .network-grid,
-            .closing-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .result-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
-        }
+        /* Footer */
+        footer { border-top: 1px solid var(--line); padding-block: 28px 40px; }
+        footer .split { align-items: baseline; }
+        footer .logo { font-size: 28px; }
+        footer .links { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; color: var(--mute); }
+        footer .links a { color: var(--ink); }
+        footer .links a:hover { color: var(--mute); }
 
         @media (max-width: 820px) {
-            .stage-topline,
-            .panel-top,
-            .network-topline,
-            .footer-line {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .topbar-inner {
-                min-height: 44px;
-                padding: 8px 0;
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-                gap: 12px;
-            }
-
-            .brand-sub {
-                display: none;
-            }
-
-            .brand-mark {
-                font-size: 16px;
-                letter-spacing: 0.1em;
-            }
-
-            .brand {
-                padding-left: 4px;
-            }
-
-            .nav-toggle {
-                display: inline-flex;
-                width: 40px;
-                height: 40px;
-                border-radius: 12px;
-            }
-
-            .nav-shell {
-                position: relative;
-                flex-direction: row;
-                align-items: center;
-                justify-content: flex-end;
-                margin-left: auto;
-            }
-
-            .field-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .nav-links {
-                position: absolute;
-                top: calc(100% + 10px);
-                right: 0;
-                width: min(240px, calc(100vw - 20px));
-                padding: 10px;
-                border: 1px solid var(--line);
-                border-radius: 20px;
-                background: rgba(11, 14, 19, 0.96);
-                backdrop-filter: blur(18px);
-                box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
-                display: none;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 8px;
-                flex-wrap: nowrap;
-            }
-
-            .nav-links.is-open {
-                display: flex;
-            }
-
-            .nav-links button {
-                width: 100%;
-                text-align: left;
-                border-radius: 14px;
-            }
-
-            .hero {
-                min-height: auto;
-                padding-top: 20px;
-            }
-
-            .metric-strip,
-            .hero-steps,
-            .diagram-note,
-            .process-flow,
-            .impact-grid,
-            .result-grid,
-            .summary-list,
-            .bill-compare,
-            .vpp-flow {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-stage,
-            .diagram-panel,
-            .panel,
-            .results-panel,
-            .network-stage,
-            .cta-panel,
-            .about-panel,
-            .blog-panel,
-            .contact-form-panel {
-                padding: 22px;
-            }
-
-            .about-grid,
-            .vpp-benefits,
-            .blog-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .about-photo {
-                width: min(180px, 100%);
-            }
-
-            .process-step::after {
-                display: none;
-            }
-        }
-
-        @media (max-width: 560px) {
-            .container {
-                width: min(100% - 48px, 1180px);
-            }
-
-            .section {
-                padding: 52px 0;
-            }
-
-            .topbar-inner {
-                min-height: 38px;
-                padding: 4px 0;
-            }
-
-            .brand-mark {
-                font-size: 14px;
-                line-height: 1;
-            }
-
-            .brand {
-                padding-left: 6px;
-            }
-
-            .hero {
-                padding-top: 14px;
-            }
-
-            .nav-links {
-                width: min(240px, calc(100vw - 48px));
-            }
-
-            .nav-toggle {
-                width: 36px;
-                height: 36px;
-                border-radius: 10px;
-            }
-
-            .hero-title,
-            .section-title,
-            .cta-title {
-                letter-spacing: -0.07em;
-            }
-
-            .hero-title {
-                font-size: clamp(2.7rem, 15vw, 4.4rem);
-            }
-
-            .hero-sub,
-            .section-copy,
-            .cta-copy,
-            .about-copy p {
-                font-size: 0.98rem;
-            }
-
-            .section-shell {
-                padding: 22px;
-                border: 1px solid var(--line);
-                border-radius: 24px;
-                background:
-                    radial-gradient(circle at top right, rgba(103, 232, 249, 0.16), transparent 30%),
-                    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
-            }
-
-            .button {
-                width: 100%;
-            }
-
-            .hero-actions {
-                width: 100%;
-            }
-
-            .results-panel .panel-title {
-                max-width: 20ch;
-            }
-
-            .result-card {
-                padding: 14px;
-            }
-
-            .result-card strong {
-                font-size: 0.9rem;
-            }
-
-            .bill-card,
-            .impact-card,
-            .vpp-benefit {
-                padding: 16px;
-            }
-
-            .bill-line {
-                align-items: flex-start;
-                flex-direction: column;
-                gap: 6px;
-            }
-
-            .bill-total {
-                font-size: clamp(1.74rem, 10vw, 2.4rem);
-            }
+            .split { grid-template-columns: minmax(0, 1fr); }
+            .rules hr:first-child { display: none; }
+            .hero-copy { gap: 28px; }
+            .lede .label { position: static; margin-bottom: 18px; }
+            .lede p { text-indent: 0; }
+            .fig-grid { grid-template-columns: minmax(0, 1fr); }
+            .step { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+            .result-lines, .fields { grid-template-columns: minmax(0, 1fr); }
+            .founder img { aspect-ratio: 1; max-width: 420px; }
+            .results { margin-top: 36px; }
+            footer .links { justify-content: flex-start; }
         }
     </style>
 </head>
 <body>
-    <nav class="topbar">
-        <div class="container topbar-inner">
-            <button class="brand" type="button" onclick="scrollToSection('overview')" aria-label="Go to top of page">
-                <span class="brand-mark">ICEBREAKER</span>
-                <span class="brand-sub">Thermal storage for commercial real estate</span>
+    <header class="top">
+        <div class="wrap top-inner">
+            <a class="logo" href="#top" aria-label="Icebreaker Energy, back to top">Icebreaker</a>
+            <button class="menu-btn" id="menu-open" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+                <span></span><span></span><span></span>
             </button>
-            <div class="nav-shell">
-                <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu">
-                    <span class="nav-toggle-lines" aria-hidden="true">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </span>
-                </button>
-                <div class="nav-links" id="nav-links">
-                    <button onclick="scrollToSection('overview')">Overview</button>
-                    <button onclick="scrollToSection('solution')">How It Works</button>
-                    <button onclick="scrollToSection('financials')">Savings</button>
-                    <button onclick="scrollToSection('network')">Thermal VPP</button>
-                    <button onclick="scrollToSection('blog')">Blog</button>
-                    <button onclick="scrollToSection('about')">About</button>
-                    <button onclick="scrollToSection('contact')">Contact</button>
-                </div>
-            </div>
         </div>
-    </nav>
-
-    <header id="overview" class="section hero">
-        <div class="container hero-grid">
-            <div class="section-shell">
-                <!-- <div class="section-kicker">Commercial Cooling</div> -->
-                <h1 class="hero-title">Ice Batteries <span>Cool Buildings</span></h1>
-                <p class="hero-sub">
-                    Icebreaker Energy builds and installs thermal ice batteries in commercial buildings. We freeze water at night, melt ice when it's hot, and cut cooling bills by avoiding expensive cooling during the hottest hours.
-                </p>
-                <div class="hero-actions">
-                    <button class="button primary" onclick="scrollToSection('solution')">See How It Works</button>
-                    <button class="button" onclick="scrollToSection('financials')">Model Savings</button>
-                </div>
-                <!-- <div class="metric-strip">
-                    <div class="metric-card">
-                        <div class="label">SHIFT PEAK LOAD</div>
-                        <div class="value">180 kW</div>
-                        <div class="meta">Move cooling energy demand away from mid-afternoon peak and toward evening hours.</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="label">SAVE MONEY</div>
-                        <div class="value">28%+</div>
-                        <div class="meta">Cooling-bill reduction in buildings with significant demand charges (CA, NY, TX, NC).</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="label">ELIGIBLE BUILDINGS</div>
-                        <div class="value">50k+ sqft</div>
-                        <div class="meta">Commercial properties with high cooling peaks and existing water-cooled chillers.</div>
-                    </div>
-                </div> -->
-            </div>
-
-            <div class="hero-stage">
-                <div class="stage-topline">
-                    <div>
-                        <div class="panel-title">Make Ice At Night. Melt Ice to cool buildings in the afternoon.</div>
-                    </div>
-                    
-                </div>
-
-                <div class="hero-steps">
-                    <div class="hero-step">
-                        <div>
-                            <small>Night</small>
-                            <strong>Charge storage</strong>
-                            <p>Run chiller overnight to freeze water during off-peak hours.</p>
-                        </div>
-                        <div class="step-visual step-night"></div>
-                    </div>
-                    <div class="hero-step">
-                        <div>
-                            <small>Afternoon</small>
-                            <strong>Shift peak load</strong>
-                            <p>Lower hottest-hour chiller loads by melting stored ice. Passively power HVAC systems without losing comfort.</p>
-                        </div>
-                        <div class="step-visual step-afternoon"></div>
-                    </div>
-                    <div class="hero-step">
-                        <div>
-                            <small>Lower Bills</small>
-                            <strong>Cut peak-driven utility costs</strong>
-                            <p>Lower the expensive cooling spikes that drive demand charges. Save more money with cheaper night-time energy.</p>
-                        </div>
-                        <div class="step-visual step-bill"></div>
-                    </div>
-                    
-                </div>
-            </div>
-        </div>
+        <div class="wrap rules split" aria-hidden="true"><hr><hr></div>
     </header>
 
-    <section id="solution" class="section">
-        <div class="container story-grid">
-            <div class="section-shell">
-                
-                <h2 class="section-title">High HVAC bills</h2>
-                <p class="section-copy">
-                    Commercial electric bills often have two parts: total energy used and the highest power draw during the billing cycle. Cooling spikes on hot afternoons increase both.
-                </p>
-
-                <div class="bill-explainer">
-                    <div class="bill-card">
-                        <div class="eyebrow">Energy charge</div>
-                        <div class="bill-big">kWh used</div>
-                        <p>You pay per kilowatt-hour for the electricity consumed.</p>
-                    </div>
-                    <div class="bill-card">
-                        <div class="eyebrow">Demand charge</div>
-                        <div class="bill-big">Highest kW spike</div>
-                        <p>You pay extra fees for the single biggest power draw over any 15-minute period.</p>
-                    </div>
-                    <div class="bill-card">
-                        <div class="eyebrow">What Icebreaker does</div>
-                        <div class="bill-big">Lower HVAC bills with stored ice and minimal modification</div>
-                        <p>Make ice at night, then use stored ice during the hottest hours so the cooling peak is lower. We retrofit around existing chillers instead of replacing them.</p>
-                    </div>
-
-                </div>
-
-            </div>
-
-    
+    <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu">
+        <div class="top-inner">
+            <a class="logo" href="#top">Icebreaker</a>
+            <button class="menu-btn menu-close" id="menu-close" type="button" aria-label="Close menu">
+                <span></span><span></span>
+            </button>
         </div>
-    </section>
+        <nav>
+            <a href="#how">How it works</a>
+            <a href="#savings">Savings</a>
+            <a href="#next">What's next</a>
+            <a href="#founder">Founder</a>
+            <a href="./blog/index.html">Blog</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
 
-    <section id="financials" class="section">
-        <div class="container economics-grid">
-            <div class="panel">
-                <div class="section-kicker">Savings Calculator</div>
-                <h2 class="section-title">ICEBREAK YOUR BILLS</h2>
+    <main id="top">
+        <section class="wrap split hero">
+            <div class="hero-copy">
+                <p class="intro">Icebreaker Energy installs ice batteries in commercial buildings to cut the cost of cooling on hot afternoons.</p>
+                <h1 class="display">Make ice at night. Melt it when it's hot.</h1>
+            </div>
+            <figure>
+                <svg viewBox="0 0 800 520" role="img" aria-labelledby="curve-title">
+                    <title id="curve-title">Chiller power over one hot day. Without storage, power peaks in mid-afternoon. With an ice battery, the chillers run harder overnight and the afternoon peak is much lower.</title>
+                    <rect x="40" y="80" width="180" height="360" fill="#efede6" opacity="0.05"/>
+                    <rect x="400" y="80" width="180" height="360" fill="#efede6" opacity="0.05"/>
+                    <g stroke="#efede6" stroke-opacity="0.12">
+                        <line x1="40" y1="440" x2="760" y2="440"/>
+                        <line x1="220" y1="80" x2="220" y2="440"/>
+                        <line x1="400" y1="80" x2="400" y2="440"/>
+                        <line x1="580" y1="80" x2="580" y2="440"/>
+                    </g>
+                    <path d="M40,368 C50,369 80,374 100,375 C120,376 140,379 160,375 C180,372 200,367 220,354 C240,340 260,316 280,296 C300,276 320,252 340,231 C360,210 380,189 400,170 C420,151 445,129 460,116 C475,103 480,96 490,94 C500,93 505,91 520,105 C535,120 560,153 580,181 C600,209 620,249 640,274 C660,300 680,318 700,332 C720,346 750,356 760,361" fill="none" stroke="#efede6" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="7 7"/>
+                    <path d="M40,260 C50,260 80,260 100,260 C120,260 140,258 160,260 C180,262 200,270 220,274 C240,279 260,292 280,289 C300,285 320,261 340,253 C360,244 380,242 400,238 C420,235 445,232 460,231 C475,230 480,231 490,231 C500,232 505,232 520,235 C535,237 560,238 580,246 C600,253 620,278 640,282 C660,285 680,271 700,267 C720,264 750,261 760,260" fill="none" stroke="#efede6" stroke-width="4"/>
+                    <g fill="#efede6" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="0.5">
+                        <text x="50" y="240">MAKE ICE</text>
+                        <text x="410" y="272">MELT ICE</text>
+                        <text x="500" y="80" fill-opacity="0.6">WITHOUT ICE</text>
+                        <text x="640" y="250">WITH ICE</text>
+                    </g>
+                    <g fill="#9a9891" font-family="IBM Plex Mono, monospace" font-size="13">
+                        <text x="40" y="468">12 AM</text>
+                        <text x="220" y="468" text-anchor="middle">6 AM</text>
+                        <text x="400" y="468" text-anchor="middle">NOON</text>
+                        <text x="580" y="468" text-anchor="middle">6 PM</text>
+                        <text x="760" y="468" text-anchor="end">12 AM</text>
+                    </g>
+                </svg>
+                <figcaption>Chiller power, one hot day<br>Illustration</figcaption>
+            </figure>
+        </section>
 
-                <div class="control-grid">
-                    <div class="range-block">
-                        <div class="range-label-row">
-                            <div class="range-name">Building size</div>
-                            <div id="val-sqft" class="range-value">100,000 sqft</div>
-                        </div>
-                        <input type="range" id="input-sqft" min="50000" max="300000" step="10000" value="100000">
-                        <div class="range-ends">
-                            <span>50k</span>
-                            <span>300k</span>
-                        </div>
-                    </div>
+        <section class="wrap lede">
+            <div class="label">What we do</div>
+            <p>A commercial electric bill charges for the energy a building uses and for its single highest 15-minute power draw in the billing cycle. On hot afternoons, cooling drives that peak. Icebreaker runs a building's chillers overnight to freeze water, then melts the ice during the hottest hours, so the chillers draw less power and the peak comes down.</p>
+        </section>
 
-                    <div class="range-block">
-                        <div class="range-label-row">
-                            <div class="range-name">Demand charge</div>
-                            <div id="val-demand-rate" class="range-value">$30/kW</div>
-                        </div>
-                        <input type="range" id="input-demand-rate" min="10" max="60" step="1" value="30">
-                        <div class="range-ends">
-                            <span>$10</span>
-                            <span>$60</span>
-                        </div>
-                    </div>
+        <section class="wrap figures" aria-labelledby="figures-label">
+            <div class="label figures-head" id="figures-label">One example building</div>
+            <div class="fig-grid">
+                <div class="fig"><strong>450 kW</strong><span>Peak cooling load of a 100,000 sqft building</span></div>
+                <div class="fig"><strong>180 kW</strong><span>Moved out of the afternoon peak by stored ice, 40% of the total</span></div>
+                <div class="fig"><strong>$46,915</strong><span>Lower cooling bill each year</span></div>
+            </div>
+            <p class="note">From our savings model, with a $30/kW demand charge, $0.18/kWh electricity and a six-month cooling season. <a href="#savings">Try your own numbers.</a></p>
+        </section>
 
-                    <div class="range-block">
-                        <div class="range-label-row">
-                            <div class="range-name">Electricity price</div>
-                            <div id="val-energy-rate" class="range-value">$0.18/kWh</div>
-                        </div>
-                        <input type="range" id="input-energy-rate" min="8" max="32" step="1" value="18">
-                        <div class="range-ends">
-                            <span>$0.08</span>
-                            <span>$0.32</span>
-                        </div>
-                    </div>
-
-                </div>
-
+        <section class="wrap how" id="how">
+            <div class="split">
                 <div>
-                    <!-- <div class="panel-label"></div> -->
-                    <div class="summary-value" id="val-shifted-energy"></div>
+                    <div class="label">How it works</div>
+                    <h2 class="display section-title">One day with an ice battery</h2>
                 </div>
-            </div>
-
-            <div class="results-panel panel">
-                <div class="panel-title">Annual Cooling Bill Before vs. With Icebreaker</div>
-
-                <div class="result-grid">
-                    <div class="result-card">
-                        <span class="eyebrow">Peak load for building</span>
-                        <strong id="res-peak-load">450 kW</strong>
-                    </div>
-                    <div class="result-card">
-                        <span class="eyebrow">Peak load shifted</span>
-                        <strong id="res-shift">180 kW</strong>
-                    </div>
-                    <div class="result-card">
-                        <span class="eyebrow">Demand Charge ⬇️</span>
-                        <strong id="res-demand-annual">$32,400</strong>
-                    </div>
-                </div>
-
-                <div class="bill-compare">
-                    <div class="bill-stack">
-                        <div class="eyebrow">Previous cooling bill</div>
-                        <div class="bill-total" id="res-baseline-bill">$264,600</div>
-                        <div class="bill-detail-list">
-                            <div class="bill-line">
-                                <span>Demand charges</span>
-                                <strong id="res-baseline-demand">$81,000</strong>
-                            </div>
-                            <div class="bill-line">
-                                <span>Energy charges</span>
-                                <strong id="res-baseline-energy">$183,600</strong>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bill-stack highlight">
-                        <div class="eyebrow">With Icebreaker</div>
-                        <div class="bill-total" id="res-with-bill">$217,710</div>
-                        <div class="bill-detail-list">
-                            <div class="bill-line">
-                                <span>Demand charges</span>
-                                <strong id="res-with-demand">$48,600</strong>
-                            </div>
-                            <div class="bill-line">
-                                <span>Energy charges</span>
-                                <strong id="res-with-energy">$169,110</strong>
-                            </div>
-                        </div>
-                        <div class="bill-delta">
-                            Annual bill reduction
-                            <strong id="res-bill-delta">$46,890</strong>
-                        </div>
-                    </div>
-                </div>
-
-                <details class="assumptions-panel">
-                    <summary>
-                        <span class="assumptions-copy">Savings Model Details</span>
-                        <span class="assumptions-icon" aria-hidden="true">▾</span>
-                    </summary>
-                    <div class="assumptions-body">
-                        <p>This model uses fixed demo assumptions plus your selected building size, demand charge, and electricity price. </p>
-                        <div class="assumptions-math">
-                            <strong>Current model inputs and formulas</strong>
-                            <span id="assumptions-math">Peak load = 100,000 sqft x 0.0045 kW/sqft = 450 kW</span>
-                        </div>
-                        <div class="assumption-grid">
-                            <div class="assumption-item">
-                                <strong>Building peak load</strong>
-                                <span id="assumption-peak-load">Cooling peak intensity is fixed at 0.0045 kW/sqft, so a 100,000 sqft building is modeled at 450 kW peak cooling load.</span>
-                            </div>
-                            <div class="assumption-item">
-                                <strong>Peak load shifted</strong>
-                                <span id="assumption-shift-load">Icebreaker aims to shift 40% of peak cooling load, so 180 kW of a 450 kW peak is moved out of the expensive interval.</span>
-                            </div>
-                            <div class="assumption-item">
-                                <strong>Cooling season</strong>
-                                <span id="assumption-demand-savings">Demand-charge savings use a 6-month cooling season: 180 kW shifted x $30/kW x 6 months = $32,400/year.</span>
-                            </div>
-                            <div class="assumption-item">
-                                <strong>Annual cooling energy</strong>
-                                <span id="assumption-cooling-energy">Annual cooling energy is auto-derived at 7.2 kWh/sqft-year and rounded to 20,000 kWh increments, so 100,000 sqft becomes 720,000 kWh/year.</span>
-                            </div>
-                            <div class="assumption-item">
-                                <strong>Energy shifted off-peak</strong>
-                                <span id="assumption-shifted-energy">The model shifts 32% of annual cooling energy because moved energy share = min(42%, 40% x 0.8), so 720,000 kWh x 32% = 230,400 kWh shifted.</span>
-                            </div>
-                            <div class="assumption-item">
-                                <strong>Off-peak energy discount</strong>
-                                <span id="assumption-energy-savings">Energy-charge savings assume a fixed 35% discount on shifted energy, so 230,400 kWh x $0.18/kWh x 35% = $14,515/year.</span>
-                            </div>
-                            <div class="assumption-item">
-                                <strong>Bill comparison</strong>
-                                <span id="assumption-bill-compare">Baseline bill = demand charges + energy charges. With Icebreaker bill = baseline bill - annual demand savings - annual energy savings.</span>
-                            </div>
-                        </div>
-                    </div>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <section id="network" class="section">
-        <div class="container network-grid">
-            <div class="cta-panel">
                 <div>
-                    <div class="section-kicker">The Future of Icebreaker Energy</div>
-                    <h2 class="cta-title">Lower Bills Now. Connect Ice Batteries Later.</h2>
-                    <p class="cta-copy">
-                        Retrofit commercial buildings with ice batteries and lower utility bills by cutting hot-hour cooling peaks.
-                    </p>
-                    <p class="cta-copy">
-                        Later, turn a portfolio of buildings into dispatchable thermal load during grid strain to support city-scale energy needs.
-                    </p>
-                    <p class="cta-copy">
-                        Thermal virtual power plants (VPPs) pre-charge buildings at night, then use stored cooling across the fleet when the grid is under heat-driven strain. They shave hot-hour energy peaks and share savings to participants.
-                    </p>
+                    <div class="steps">
+                        <div class="step"><h3>Night</h3><p>The chillers run overnight on off-peak power and freeze water.</p></div>
+                        <div class="step"><h3>Afternoon</h3><p>Melting ice carries part of the cooling load during the hottest hours. The chillers work less, and the building stays just as comfortable.</p></div>
+                        <div class="step"><h3>The bill</h3><p>Demand charges fall with the lower peak, and more of the cooling runs on cheaper night-time energy.</p></div>
+                    </div>
+                    <p class="after">We add storage to the chillers a building already has, with minimal modification.</p>
                 </div>
             </div>
+        </section>
 
-            <div class="diagram-panel">
-                <div class="panel-top">
-                    <div>
-                        <div class="panel-title">Thermal Virtual Power Plants (VPPs) At Grid Scale</div>
-                    </div>
-                </div>
-
-                <div class="vpp-benefits">
-                    <div class="vpp-benefit">
-                        <!-- <div class="eyebrow">Peak Relief</div> -->
-                        <strong>Peak relief at the exact hours the grid is stressed</strong>
-                        <p>Cooling demand occurs on hot afternoons. A thermal VPP cuts load at the same hour our grid infrastructure is under the most strain.</p>
-                    </div>
-                    <div class="vpp-benefit">
-                        <!-- <div class="eyebrow">Dispatch</div> -->
-                        <strong>Uses predictable commercial HVAC load</strong>
-                        <p>Cooling is recurring, weather-linked, and operationally predictable. That makes dispatch easier to plan and easier for utilities and building owners to trust.</p>
-                    </div>
-                    <div class="vpp-benefit">
-                        <!-- <div class="eyebrow">Grid-scale impact</div> -->
-                        <strong>Huge grid-scale benefit without sacrificing comfort</strong>
-                        <p>A fleet of buildings can reduce coincident compressor demand, defer grid and building upgrades, lower peaker-plant use, and make the grid cleaner and more efficient while keeping occupants cool.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="about" class="section">
-        <div class="container">
-            <div class="about-panel panel">
-                <div class="about-grid">
-                    <div class="about-photo-wrap">
-                        <img class="about-photo" src="../images/nikko_profile_pic.jpg" alt="Nikko Ong">
-                    </div>
-                    <div class="about-copy">
-                        <div class="section-kicker">Founder</div>
+        <section class="wrap savings" id="savings">
+            <div class="split">
+                <div>
+                    <div class="label">Savings model</div>
+                    <h2 class="display section-title">Estimate your savings</h2>
+                    <div class="controls">
                         <div>
-                            <h2 class="about-name">Nikko Ong</h2>
-                            <div class="about-role">Founder of Icebreaker Energy</div>
+                            <div class="range-row">
+                                <label class="range-name" for="input-sqft">Building size</label>
+                                <div id="val-sqft" class="range-value">100,000 sqft</div>
+                            </div>
+                            <input type="range" id="input-sqft" min="50000" max="300000" step="10000" value="100000">
+                            <div class="range-ends"><span>50k</span><span>300k</span></div>
                         </div>
-                        <p>Nikko is a mechanical and thermal engineer with experience spanning cooling systems for directed-energy weapons, the hottest parts of commercial jet engines, and extensive writing on the grid and how technology can make it cleaner and more efficient.</p>
-                        <p>He has worked as a product leader at a fintech company building systems at scale for 150M+ customers. He has a background in systems thinking, heat transfer, and HVAC technologies.</p>
-                        <p>He founded Icebreaker Energy in 2025 with a desire to make cooling more efficient. After experiencing a muggy NYC summer, he noticed how much unnecessary heat was produced by our cooling systems and knew there was a way to make cooling more intelligent and less wasteful.</p>
+                        <div>
+                            <div class="range-row">
+                                <label class="range-name" for="input-demand-rate">Demand charge</label>
+                                <div id="val-demand-rate" class="range-value">$30/kW</div>
+                            </div>
+                            <input type="range" id="input-demand-rate" min="10" max="60" step="1" value="30">
+                            <div class="range-ends"><span>$10</span><span>$60</span></div>
+                        </div>
+                        <div>
+                            <div class="range-row">
+                                <label class="range-name" for="input-energy-rate">Electricity price</label>
+                                <div id="val-energy-rate" class="range-value">$0.18/kWh</div>
+                            </div>
+                            <input type="range" id="input-energy-rate" min="8" max="32" step="1" value="18">
+                            <div class="range-ends"><span>$0.08</span><span>$0.32</span></div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <section id="blog" class="section">
-        <div class="container">
-            <div class="blog-panel panel">
-                <div class="section-kicker">Writing</div>
-                <h2 class="section-title">Blog Posts</h2>
-                <p class="section-copy">Technical writing on thermal storage, cooling systems, demand charges, and thermal VPPs.</p>
-                <div class="blog-grid" id="blog-grid">
-                    <a class="blog-card" href="./blog/post.html?slug=welcome-to-icebreaker">
-                        <div class="blog-meta">2026-05-18</div>
-                        <strong>Welcome to the Icebreaker blog</strong>
-                        <p>Why thermal storage, cooling load shifting, and thermal VPPs matter.</p>
-                    </a>
-                </div>
-                <div class="hero-actions">
-                    <a class="button" href="./blog/index.html">View all posts</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="section">
-        <div class="container closing-grid">
-            <div class="cta-panel">
-                <div>
-                    <div class="section-kicker">Get In Touch</div>
-                    <h2 class="cta-title">Interested in learning more or seeing a demo?</h2>
-                    <p class="cta-copy">
-                        We're currently looking for commercial real estate partners to pilot our ice battery technology and help us build out our financial models with real-world data. If you're interested in cutting cooling bills and being at the forefront of grid-saving thermal VPPs, we'd love to chat.
-                    </p>
-                </div>
-                <div class="hero-actions">
-                   
-                </div>
-            </div>
-            <div class="contact-form-panel panel">
-                <div class="panel-top">
-                    <div>
-                        <div class="panel-title">Contact Us For A Demo</div>
+                <div class="results" aria-live="polite">
+                    <div class="big-result">
+                        <span class="range-name">Lower cooling bill per year</span>
+                        <strong id="res-bill-delta">$46,915</strong>
                     </div>
+                    <div class="result-lines">
+                        <div class="result-line"><span>Cooling bill today</span><strong id="res-baseline-bill">$210,600</strong></div>
+                        <div class="result-line"><span>With Icebreaker</span><strong id="res-with-bill">$163,685</strong></div>
+                        <div class="result-line"><span>Peak cooling load</span><strong id="res-peak-load">450 kW</strong></div>
+                        <div class="result-line"><span>Peak moved by ice</span><strong id="res-shift">180 kW</strong></div>
+                        <div class="result-line"><span>Demand charge savings</span><strong id="res-demand-annual">$32,400</strong></div>
+                        <div class="result-line"><span>Energy charge savings</span><strong id="res-energy-annual">$14,515</strong></div>
+                    </div>
+                    <details>
+                        <summary>How the model works</summary>
+                        <ul>
+                            <li id="assumption-peak-load">Peak cooling load is 0.0045 kW per sqft: 450 kW for 100,000 sqft.</li>
+                            <li id="assumption-shift-load">Ice moves 40% of that peak out of the expensive interval: 180 kW.</li>
+                            <li id="assumption-demand-savings">Demand savings count a six-month cooling season: 180 kW x $30/kW x 6 = $32,400 a year.</li>
+                            <li id="assumption-cooling-energy">Annual cooling energy is 7.2 kWh per sqft, rounded to the nearest 20,000 kWh: 720,000 kWh.</li>
+                            <li id="assumption-energy-savings">32% of that energy shifts to night, priced 35% lower: 230,400 kWh x $0.18/kWh x 35% = $14,515 a year.</li>
+                            <li>These are fixed demo assumptions. A pilot replaces them with your building's data.</li>
+                        </ul>
+                    </details>
                 </div>
-                <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            </div>
+        </section>
+
+        <section class="wrap statement" id="next">
+            <p class="display">Lower bills now. <span class="gray">Connect the batteries later.</span></p>
+        </section>
+
+        <section class="wrap vpp">
+            <div class="split">
+                <div><div class="label">What comes next</div></div>
+                <div class="body">
+                    <p>Cooling demand peaks on hot afternoons, the same hours the grid is under the most strain. Once a portfolio of buildings has ice batteries, we can charge them all overnight and draw on the stored cooling across the fleet when the grid needs relief. That fleet is a thermal virtual power plant (VPP).</p>
+                    <p>Commercial cooling load is predictable and follows the weather, so utilities and building owners can plan around it. A fleet can cut peak compressor demand, defer grid and building upgrades and reduce peaker-plant use while occupants stay cool. Participants share in the savings.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap founder" id="founder">
+            <div class="split">
+                <img src="images/nikko_profile_pic.jpg" alt="Nikko Ong" width="600" height="600" loading="lazy">
+                <div class="body">
+                    <div class="label">Founder</div>
+                    <h2 class="display">Nikko Ong</h2>
+                    <p>Nikko is a mechanical and thermal engineer. He has worked on cooling systems for directed-energy weapons and on the hottest parts of commercial jet engines, and he has led product at a fintech company, building systems for more than 150 million customers.</p>
+                    <p>He started Icebreaker Energy in 2025, after a muggy New York summer made him notice how much heat our cooling systems waste. His writing on the grid covers how technology can make it cleaner.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap contact" id="contact">
+            <div class="split">
+                <div class="pitch">
+                    <div class="label">Get in touch</div>
+                    <h2 class="display section-title">Pilot an ice battery with us</h2>
+                    <p>We're looking for commercial real estate partners to pilot the technology and help us build our savings model with real building data. Tell us about your building, or ask for a demo.</p>
+                </div>
+                <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
                     <input type="hidden" name="access_key" value="f3c85664-d5e0-4b38-8bac-fc7e0267fffb">
                     <input type="hidden" name="subject" value="New Icebreaker Energy site inquiry">
                     <input type="hidden" name="from_name" value="Icebreaker Energy">
                     <input type="hidden" name="redirect" value="https://icebreaker.energy/?contact=sent#contact">
                     <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display: none;">
 
-                    <div class="field-grid">
-                        <div class="form-field">
+                    <div class="fields">
+                        <div class="field">
                             <label for="contact-name">Name</label>
                             <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
                         </div>
-                        <div class="form-field">
+                        <div class="field">
                             <label for="contact-email">Work email</label>
                             <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
                         </div>
-                    </div>
-
-                    <div class="field-grid">
-                        <div class="form-field">
+                        <div class="field">
                             <label for="contact-company">Company</label>
                             <input id="contact-company" name="company" type="text" autocomplete="organization" placeholder="Company or property group">
                         </div>
-                        <div class="form-field">
+                        <div class="field">
                             <label for="contact-building">Building size</label>
                             <input id="contact-building" name="building_size" type="text" placeholder="e.g. 120,000 sqft office tower">
                         </div>
                     </div>
-
-                    <div class="form-field">
+                    <div class="field">
                         <label for="contact-message">What are you exploring?</label>
-                        <textarea id="contact-message" name="message" placeholder="Tell us about your building, cooling system, utility tariff, or pilot interest." required></textarea>
+                        <textarea id="contact-message" name="message" placeholder="Your building, cooling system, utility tariff or pilot interest" required></textarea>
                     </div>
-
-                    <div class="form-actions">
-                        <button class="button primary" type="submit">Send message</button>
-                        
-                    </div>
-                    <div class="form-status" id="contact-status" hidden>Thanks. Your message is ready to send to Nikko.</div>
+                    <button class="button" type="submit">Send message</button>
+                    <p class="form-status" id="contact-status" hidden>Thanks. Your message reached Nikko.</p>
                 </form>
             </div>
+        </section>
+    </main>
+
+    <footer class="wrap">
+        <div class="split">
+            <a class="logo" href="#top">Icebreaker</a>
+            <div class="links">
+                <span>Writing on cooling, demand charges and thermal storage: <a href="./blog/index.html">read the blog</a></span>
+                <a href="#contact">Contact</a>
+            </div>
         </div>
-    </section>
+    </footer>
 
     <script>
-        function scrollToSection(id) {
-            const target = document.getElementById(id);
-            if (target) {
-                closeMobileNav();
-                target.scrollIntoView({ block: 'start' });
+        {
+            const $ = (id) => document.getElementById(id);
+            const menu = $('menu');
+            const openBtn = $('menu-open');
+            const closeBtn = $('menu-close');
+
+            function openMenu() {
+                menu.classList.add('is-open');
+                openBtn.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+                closeBtn.focus();
             }
-        }
-
-        const navToggle = document.getElementById('nav-toggle');
-        const navLinks = document.getElementById('nav-links');
-        const sqftInput = document.getElementById('input-sqft');
-        const demandRateInput = document.getElementById('input-demand-rate');
-        const energyRateInput = document.getElementById('input-energy-rate');
-        const valSqft = document.getElementById('val-sqft');
-        const valDemandRate = document.getElementById('val-demand-rate');
-        const valEnergyRate = document.getElementById('val-energy-rate');
-        const valShiftedEnergy = document.getElementById('val-shifted-energy');
-        const assumptionsMath = document.getElementById('assumptions-math');
-        const assumptionPeakLoad = document.getElementById('assumption-peak-load');
-        const assumptionShiftLoad = document.getElementById('assumption-shift-load');
-        const assumptionDemandSavings = document.getElementById('assumption-demand-savings');
-        const assumptionCoolingEnergy = document.getElementById('assumption-cooling-energy');
-        const assumptionShiftedEnergy = document.getElementById('assumption-shifted-energy');
-        const assumptionEnergySavings = document.getElementById('assumption-energy-savings');
-        const assumptionBillCompare = document.getElementById('assumption-bill-compare');
-        const blogGrid = document.getElementById('blog-grid');
-        const contactStatus = document.getElementById('contact-status');
-
-        const resPeakLoad = document.getElementById('res-peak-load');
-        const resShift = document.getElementById('res-shift');
-        const resDemandAnnual = document.getElementById('res-demand-annual');
-        const resBaselineBill = document.getElementById('res-baseline-bill');
-        const resBaselineDemand = document.getElementById('res-baseline-demand');
-        const resBaselineEnergy = document.getElementById('res-baseline-energy');
-        const resWithBill = document.getElementById('res-with-bill');
-        const resWithDemand = document.getElementById('res-with-demand');
-        const resWithEnergy = document.getElementById('res-with-energy');
-        const resBillDelta = document.getElementById('res-bill-delta');
-
-        function formatCurrency(value) {
-            return new Intl.NumberFormat('en-US', {
-                style: 'currency',
-                currency: 'USD',
-                maximumFractionDigits: 0
-            }).format(value);
-        }
-
-        function formatKwhRate(value) {
-            return `$${value.toFixed(2)}/kWh`;
-        }
-
-        function autoPeakFromSqft(sqft) {
-            return Math.round((sqft * 0.0045) / 10) * 10;
-        }
-
-        function autoEnergyFromSqft(sqft) {
-            return Math.round((sqft * 7.2) / 20000) * 20000;
-        }
-
-        function assumedShiftFraction() {
-            return 0.4;
-        }
-
-        function closeMobileNav() {
-            navLinks.classList.remove('is-open');
-            navToggle.setAttribute('aria-expanded', 'false');
-        }
-
-        function syncNavForViewport() {
-            if (window.innerWidth > 820) {
-                navLinks.classList.remove('is-open');
-                navToggle.setAttribute('aria-expanded', 'false');
+            function closeMenu(returnFocus) {
+                menu.classList.remove('is-open');
+                openBtn.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+                if (returnFocus) openBtn.focus();
             }
-        }
+            openBtn.addEventListener('click', openMenu);
+            closeBtn.addEventListener('click', () => closeMenu(true));
+            menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => closeMenu(false)));
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && menu.classList.contains('is-open')) closeMenu(true);
+            });
 
-        function syncContactStatusFromUrl() {
-            const params = new URLSearchParams(window.location.search);
-            if (!contactStatus || params.get('contact') !== 'sent') {
-                return;
-            }
+            // Savings model: same math and demo assumptions as the previous version of the site.
+            const MODEL = {
+                peakKwPerSqft: 0.0045,
+                coolingKwhPerSqft: 7.2,
+                shiftFraction: 0.4,
+                movedEnergyCap: 0.42,
+                offPeakDiscount: 0.35,
+                coolingMonths: 6
+            };
+            const sqftInput = $('input-sqft');
+            const demandRateInput = $('input-demand-rate');
+            const energyRateInput = $('input-energy-rate');
+            const money = (v) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Math.round(v));
+            const num = (v) => Math.round(v).toLocaleString('en-US');
+            const kwh = (v) => `$${v.toFixed(2)}/kWh`;
+            const set = (id, text) => { const el = $(id); if (el) el.textContent = text; };
 
-            contactStatus.hidden = false;
-        }
+            function updateEconomics() {
+                const sqft = parseInt(sqftInput.value, 10);
+                const demandRate = parseInt(demandRateInput.value, 10);
+                const energyRate = parseInt(energyRateInput.value, 10) / 100;
 
-        function updateEconomics() {
-            const sqft = parseInt(sqftInput.value, 10);
-            const peakLoad = autoPeakFromSqft(sqft);
-            const demandRate = parseInt(demandRateInput.value, 10);
-            const energyRate = parseInt(energyRateInput.value, 10) / 100;
-            const annualCoolingEnergy = autoEnergyFromSqft(sqft);
-            const shiftFraction = assumedShiftFraction();
+                const peakLoad = Math.round((sqft * MODEL.peakKwPerSqft) / 10) * 10;
+                const annualCoolingEnergy = Math.round((sqft * MODEL.coolingKwhPerSqft) / 20000) * 20000;
+                const shiftedLoad = peakLoad * MODEL.shiftFraction;
+                const annualDemandSavings = shiftedLoad * demandRate * MODEL.coolingMonths;
+                const movedEnergyShare = Math.min(MODEL.movedEnergyCap, MODEL.shiftFraction * 0.8);
+                const shiftedEnergy = annualCoolingEnergy * movedEnergyShare;
+                const annualEnergySavings = shiftedEnergy * energyRate * MODEL.offPeakDiscount;
 
-            const shiftedLoad = peakLoad * shiftFraction;
-            const peakMonthDemandSavings = shiftedLoad * demandRate;
-            const coolingSeasonMonths = 6;
-            const annualDemandSavings = peakMonthDemandSavings * coolingSeasonMonths;
+                const baselineDemand = peakLoad * demandRate * MODEL.coolingMonths;
+                const baselineEnergy = annualCoolingEnergy * energyRate;
+                const baselineBill = baselineDemand + baselineEnergy;
+                const totalSavings = annualDemandSavings + annualEnergySavings;
+                const withBill = baselineBill - totalSavings;
 
-            const movedEnergyShare = Math.min(0.42, shiftFraction * 0.8);
-            const shiftedEnergy = annualCoolingEnergy * movedEnergyShare;
-            const offPeakDiscount = 0.35;
-            const annualEnergySavings = shiftedEnergy * energyRate * offPeakDiscount;
+                set('val-sqft', `${num(sqft)} sqft`);
+                set('val-demand-rate', `$${demandRate}/kW`);
+                set('val-energy-rate', kwh(energyRate));
 
-            const baselineDemandCharges = peakLoad * demandRate * coolingSeasonMonths;
-            const withDemandCharges = baselineDemandCharges - annualDemandSavings;
-            const baselineEnergyCharges = annualCoolingEnergy * energyRate;
-            const withEnergyCharges = baselineEnergyCharges - annualEnergySavings;
-            const totalAnnualSavings = annualDemandSavings + annualEnergySavings;
-            const baselineBill = baselineDemandCharges + baselineEnergyCharges;
-            const withBill = withDemandCharges + withEnergyCharges;
+                set('res-bill-delta', money(totalSavings));
+                set('res-baseline-bill', money(baselineBill));
+                set('res-with-bill', money(withBill));
+                set('res-peak-load', `${num(peakLoad)} kW`);
+                set('res-shift', `${num(shiftedLoad)} kW`);
+                set('res-demand-annual', money(annualDemandSavings));
+                set('res-energy-annual', money(annualEnergySavings));
 
-            valSqft.textContent = `${sqft.toLocaleString()} sqft`;
-            valDemandRate.textContent = `$${demandRate}/kW`;
-            valEnergyRate.textContent = formatKwhRate(energyRate);
-            // valShiftedEnergy.textContent = `${Math.round(shiftedEnergy).toLocaleString()} kWh shifted`;
-
-            // assumptionsMath.textContent = `Peak load = ${sqft.toLocaleString()} sqft x 0.0045 kW/sqft = ${Math.round(peakLoad).toLocaleString()} kW. Annual cooling energy = ${sqft.toLocaleString()} sqft x 7.2 kWh/sqft-year, rounded to ${annualCoolingEnergy.toLocaleString()} kWh/year.`;
-            assumptionPeakLoad.textContent = `Cooling peak intensity is fixed at 0.0045 kW/sqft, so a ${sqft.toLocaleString()} sqft building is modeled at ${Math.round(peakLoad).toLocaleString()} kW peak cooling load.`;
-            assumptionShiftLoad.textContent = `Icebreaker aims to shift 40% of peak cooling load, so ${Math.round(shiftedLoad).toLocaleString()} kW of a ${Math.round(peakLoad).toLocaleString()} kW peak is moved out of the expensive interval.`;
-            assumptionDemandSavings.textContent = `Demand-charge savings use a 6-month cooling season: ${Math.round(shiftedLoad).toLocaleString()} kW shifted x $${demandRate}/kW x 6 months = ${formatCurrency(Math.round(annualDemandSavings))}/year.`;
-            assumptionCoolingEnergy.textContent = `HVAC costs typically amount to 45% of total energy consumed (~16 kWh/sqft-year), set here at 7.2 kWh/sqft-year and rounded to 20,000 kWh increments, so ${sqft.toLocaleString()} sqft becomes ${annualCoolingEnergy.toLocaleString()} kWh/year.`;
-            assumptionShiftedEnergy.textContent = `The model shifts ${Math.round(movedEnergyShare * 100)}% of annual cooling energy, so ${annualCoolingEnergy.toLocaleString()} kWh x ${Math.round(movedEnergyShare * 100)}% = ${Math.round(shiftedEnergy).toLocaleString()} kWh shifted.`;
-            assumptionEnergySavings.textContent = `Energy-charge savings assume a fixed 35% discount on shifted energy, so ${Math.round(shiftedEnergy).toLocaleString()} kWh x ${formatKwhRate(energyRate)} x 35% = ${formatCurrency(Math.round(annualEnergySavings))}/year.`;
-            assumptionBillCompare.textContent = `Baseline bill = ${formatCurrency(Math.round(baselineDemandCharges))} demand charges + ${formatCurrency(Math.round(baselineEnergyCharges))} energy charges = ${formatCurrency(Math.round(baselineBill))}. With Icebreaker, the bill = ${formatCurrency(Math.round(withBill))}.`;
-
-            resPeakLoad.textContent = `${Math.round(peakLoad).toLocaleString()} kW`;
-            resShift.textContent = `${Math.round(shiftedLoad).toLocaleString()} kW`;
-            resDemandAnnual.textContent = formatCurrency(Math.round(annualDemandSavings));
-
-            resBaselineBill.textContent = formatCurrency(Math.round(baselineBill));
-            resBaselineDemand.textContent = formatCurrency(Math.round(baselineDemandCharges));
-            resBaselineEnergy.textContent = formatCurrency(Math.round(baselineEnergyCharges));
-            resWithBill.textContent = formatCurrency(Math.round(withBill));
-            resWithDemand.textContent = formatCurrency(Math.round(withDemandCharges));
-            resWithEnergy.textContent = formatCurrency(Math.round(withEnergyCharges));
-            resBillDelta.textContent = formatCurrency(Math.round(totalAnnualSavings));
-        }
-
-        async function loadBlogPosts() {
-            if (!blogGrid) {
-                return;
+                const pct = Math.round(movedEnergyShare * 100);
+                set('assumption-peak-load', `Peak cooling load is 0.0045 kW per sqft: ${num(peakLoad)} kW for ${num(sqft)} sqft.`);
+                set('assumption-shift-load', `Ice moves 40% of that peak out of the expensive interval: ${num(shiftedLoad)} kW.`);
+                set('assumption-demand-savings', `Demand savings count a six-month cooling season: ${num(shiftedLoad)} kW x $${demandRate}/kW x 6 = ${money(annualDemandSavings)} a year.`);
+                set('assumption-cooling-energy', `Annual cooling energy is 7.2 kWh per sqft, rounded to the nearest 20,000 kWh: ${num(annualCoolingEnergy)} kWh.`);
+                set('assumption-energy-savings', `${pct}% of that energy shifts to night, priced 35% lower: ${num(shiftedEnergy)} kWh x ${kwh(energyRate)} x 35% = ${money(annualEnergySavings)} a year.`);
             }
 
-            try {
-                const response = await fetch('./blog/posts.json');
-                const posts = await response.json();
+            [sqftInput, demandRateInput, energyRateInput].forEach((el) => el.addEventListener('input', updateEconomics));
+            updateEconomics();
 
-                blogGrid.innerHTML = posts.map((post) => `
-                    <a class="blog-card" href="./blog/post.html?slug=${encodeURIComponent(post.slug)}">
-                        <div class="blog-meta">${post.date}</div>
-                        <strong>${post.title}</strong>
-                        <p>${post.excerpt}</p>
-                    </a>
-                `).join('');
-            } catch (error) {
-                console.error('Failed to load blog posts', error);
+            if (new URLSearchParams(window.location.search).get('contact') === 'sent') {
+                $('contact-status').hidden = false;
             }
         }
-
-        sqftInput.addEventListener('input', updateEconomics);
-
-        demandRateInput.addEventListener('input', updateEconomics);
-        energyRateInput.addEventListener('input', updateEconomics);
-
-        navToggle.addEventListener('click', () => {
-            const isOpen = navLinks.classList.toggle('is-open');
-            navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
-
-        document.addEventListener('click', (event) => {
-            if (window.innerWidth > 820) {
-                return;
-            }
-
-            if (!navLinks.classList.contains('is-open')) {
-                return;
-            }
-
-            if (navToggle.contains(event.target) || navLinks.contains(event.target)) {
-                return;
-            }
-
-            closeMobileNav();
-        });
-
-        window.addEventListener('resize', syncNavForViewport);
-
-        syncNavForViewport();
-        syncContactStatusFromUrl();
-        updateEconomics();
-        loadBlogPosts();
     </script>
 </body>
 </html>
