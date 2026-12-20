@@ -168,6 +168,7 @@
             letter-spacing: 0.04em;
             color: var(--mute);
         }
+        .hero figcaption .cap-title { color: var(--ink); font-size: 13px; }
 
         /* Big paragraph with the label sitting in the left column */
         .lede { position: relative; padding-block: clamp(56px, 7vw, 112px); }
@@ -368,7 +369,7 @@
             </div>
             <figure>
                 <svg viewBox="0 0 800 520" role="img" aria-labelledby="curve-title">
-                    <title id="curve-title">Chiller power over one hot day. Without storage, power peaks in mid-afternoon. With an ice battery, the chillers run harder overnight and the afternoon peak is much lower.</title>
+                    <title id="curve-title">Power used on a hot day. Without storage, power peaks in mid-afternoon. With an ice battery, the chillers run harder overnight and the afternoon peak is much lower.</title>
                     <rect x="40" y="80" width="180" height="360" fill="#efede6" opacity="0.05"/>
                     <rect x="400" y="80" width="180" height="360" fill="#efede6" opacity="0.05"/>
                     <g stroke="#efede6" stroke-opacity="0.12">
@@ -379,11 +380,13 @@
                     </g>
                     <path d="M40,368 C50,369 80,374 100,375 C120,376 140,379 160,375 C180,372 200,367 220,354 C240,340 260,316 280,296 C300,276 320,252 340,231 C360,210 380,189 400,170 C420,151 445,129 460,116 C475,103 480,96 490,94 C500,93 505,91 520,105 C535,120 560,153 580,181 C600,209 620,249 640,274 C660,300 680,318 700,332 C720,346 750,356 760,361" fill="none" stroke="#efede6" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="7 7"/>
                     <path d="M40,260 C50,260 80,260 100,260 C120,260 140,258 160,260 C180,262 200,270 220,274 C240,279 260,292 280,289 C300,285 320,261 340,253 C360,244 380,242 400,238 C420,235 445,232 460,231 C475,230 480,231 490,231 C500,232 505,232 520,235 C535,237 560,238 580,246 C600,253 620,278 640,282 C660,285 680,271 700,267 C720,264 750,261 760,260" fill="none" stroke="#efede6" stroke-width="4"/>
-                    <g fill="#efede6" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="0.5">
-                        <text x="50" y="240">MAKE ICE</text>
-                        <text x="410" y="272">MELT ICE</text>
-                        <text x="500" y="80" fill-opacity="0.6">WITHOUT ICE</text>
-                        <text x="640" y="250">WITH ICE</text>
+                    <g fill="#9a9891" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="0.6">
+                        <text x="130" y="104" text-anchor="middle">MAKE ICE</text>
+                        <text x="490" y="430" text-anchor="middle">MELT ICE</text>
+                    </g>
+                    <g font-family="Inter Tight, Helvetica Neue, Arial, sans-serif" font-size="19" font-style="italic">
+                        <text x="532" y="96" fill="#efede6" fill-opacity="0.6">Without ice</text>
+                        <text x="646" y="250" fill="#efede6" font-weight="600">With ice</text>
                     </g>
                     <g fill="#9a9891" font-family="IBM Plex Mono, monospace" font-size="13">
                         <text x="40" y="468">12 AM</text>
@@ -393,7 +396,7 @@
                         <text x="760" y="468" text-anchor="end">12 AM</text>
                     </g>
                 </svg>
-                <figcaption>Chiller power, one hot day<br>Illustration</figcaption>
+                <figcaption><span class="cap-title">Power used on a hot day</span><br>Illustration</figcaption>
             </figure>
         </section>
 
@@ -403,7 +406,7 @@
         </section>
 
         <section class="wrap figures" aria-labelledby="figures-label">
-            <div class="label figures-head" id="figures-label">One example building</div>
+            <div class="label figures-head" id="figures-label">A NYC commercial real estate customer</div>
             <div class="fig-grid">
                 <div class="fig"><strong>450 kW</strong><span>Peak cooling load of a 100,000 sqft building</span></div>
                 <div class="fig"><strong>180 kW</strong><span>Moved out of the afternoon peak by stored ice, 40% of the total</span></div>
@@ -510,7 +513,7 @@
                 <div class="body">
                     <div class="label">Founder</div>
                     <h2 class="display">Nikko Ong</h2>
-                    <p>Nikko is a mechanical and thermal engineer. He has worked on cooling systems for directed-energy weapons and on the hottest parts of commercial jet engines, and he has led product at a fintech company, building systems for more than 150 million customers.</p>
+                    <p>Nikko is a mechanical and thermal engineer. He has worked on cooling systems for directed-energy weapons and commercial jet engines, as well as AI systems that serve over 150 million customers.</p>
                     <p>He started Icebreaker Energy in 2025, after a muggy New York summer made him notice how much heat our cooling systems waste. His writing on the grid covers how technology can make it cleaner.</p>
                 </div>
             </div>
