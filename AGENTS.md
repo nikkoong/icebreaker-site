@@ -1,10 +1,10 @@
 # Agent Notes
 
 - This repo is a single static page: all app code lives in root `index.html`. There is no `package.json`, lockfile, build config, test config, or CI workflow to rely on.
-- Runtime dependencies are loaded from CDNs inside `index.html`: Tailwind (`cdn.tailwindcss.com`), Chart.js (`cdn.jsdelivr.net`), and the Inter font (`fonts.googleapis.com`). The blog pages also use `marked` from `cdn.jsdelivr.net`. Do not assume `npm install` or a bundler exists.
-- The inline `<script>` at the bottom of `index.html` owns all behavior: smooth-scroll nav, the hero load chart, the charge/discharge toggle, and the financial simulator. When editing markup, keep every referenced `id` in sync or the page will silently break.
-- Styling is mostly Tailwind utility classes in the HTML plus a small inline `<style>` block for `body` and `.chart-container`. Keep changes in `index.html` unless you are intentionally introducing a fuller asset pipeline.
-- Verification is manual. Open or serve `index.html` from the repo root; a zero-config option is `python3 -m http.server`. Check that both charts render and that the mode toggle and range sliders update the UI.
+- The only runtime dependency of `index.html` is Google Fonts (Anton, Inter Tight, IBM Plex Mono from `fonts.googleapis.com`). The blog pages also use `marked` from `cdn.jsdelivr.net`. Do not assume `npm install` or a bundler exists.
+- The inline `<script>` at the bottom of `index.html` owns all behavior: the full-screen menu and the savings model (`MODEL` holds its demo assumptions). When editing markup, keep every referenced `id` in sync or the page will silently break.
+- Styling lives in the inline `<style>` block (plain CSS, no framework). The look is dark editorial: near-black grain background, condensed uppercase display type, monospace section labels with a blue square. Keep changes in `index.html` unless you are intentionally introducing a fuller asset pipeline.
+- Verification is manual. Open or serve `index.html` from the repo root; a zero-config option is `python3 -m http.server`. Check that the menu opens and closes and that the range sliders update the savings numbers.
 - Blog workflow:
   - Write posts as Markdown files in `posts/*.md`
   - Add frontmatter keys: `title`, `date`, `excerpt`, optional `coverImage`, optional `coverAlt`
